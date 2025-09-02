@@ -1,102 +1,194 @@
-# Teste Técnico - Recomendador de Produtos RD Station
+# Recomendador de Produtos RD Station
 
-Este projeto é parte do teste técnico para a vaga de desenvolvedor front-end na RD Station. O objetivo principal é implementar a lógica de recomendação de produtos RD Station em uma aplicação web existente.
+Um sistema inteligente de recomendação de produtos que utiliza algoritmos de pontuação para sugerir as melhores soluções da RD Station baseadas nas preferências e necessidades dos usuários.
 
-## Missão
+## 🚀 Visão Geral
 
-Sua missão é desenvolver a funcionalidade central de recomendação de produtos dentro de uma aplicação React.js pré-existente. Você deverá implementar a lógica que permite aos usuários selecionar suas preferências e funcionalidades desejadas, e então receber recomendações de produtos correspondentes.
+Este projeto implementa um sistema de recomendação de produtos que analisa as preferências e funcionalidades desejadas pelos usuários para sugerir os produtos RD Station mais adequados. O sistema utiliza um algoritmo de pontuação baseado em correspondência de características e pode retornar tanto produtos únicos quanto múltiplas opções.
 
-## Contexto
+## 🏗️ Arquitetura do Projeto
 
-Este projeto é parte de uma etapa técnica do processo seletivo para a vaga de desenvolvedor front-end na RD Station. A estrutura básica da aplicação já está construída com React.js para o front-end e utiliza json-server para simular um servidor RESTful com dados de produtos.
+O projeto está estruturado como um **monorepo** utilizando **Lerna** para gerenciar múltiplos pacotes:
 
-Seu foco deve ser na implementação da lógica de recomendação e na integração desta funcionalidade com a interface do usuário existente. A aplicação já possui um layout básico utilizando Tailwind CSS.
+```
+monorepo/
+├── frontend/          # Aplicação React.js
+├── backend/           # API REST com json-server
+```
 
-## Tecnologias Utilizadas
+## 🛠️ Tecnologias Utilizadas
 
-Este projeto utiliza as seguintes tecnologias principais:
+### Frontend
+- **React.js** - Biblioteca para construção de interfaces
+- **Tailwind CSS** - Framework CSS utilitário para design responsivo
+- **Axios** - Cliente HTTP para comunicação com a API
+- **React Testing Library** - Framework de testes para componentes React
+- **Jest** - Framework de testes JavaScript
 
-- React.js: Para o desenvolvimento do front-end
-- json-server: Para simular um servidor RESTful com dados de produtos
-- Tailwind CSS: Para estilização e layout responsivo
+### Backend
+- **json-server** - Servidor REST API para desenvolvimento
+- **Node.js** - Runtime JavaScript
 
-## Requisitos Técnicos
+### Ferramentas de Desenvolvimento
+- **Lerna** - Gerenciador de monorepos
+- **Yarn** - Gerenciador de pacotes
+- **ESLint** - Linter para qualidade de código
 
-### Familiaridade com Tailwind CSS
+## 🎯 Estratégia de Recomendações
 
-O layout da aplicação foi desenvolvido utilizando Tailwind CSS. Familiaridade básica com este framework de CSS utilitário será útil para entender e potencialmente modificar o layout existente.
+### Algoritmo de Pontuação
 
-### Versão do Node.js
+O sistema utiliza um algoritmo inteligente que calcula a pontuação de cada produto baseado em:
 
-Este projeto requer Node.js versão 18.3 ou superior. Se você não tem essa versão instalada, siga as instruções abaixo para instalá-la usando `n` ou `nvm`.
+1. **Correspondência de Preferências**: Cada preferência do usuário que corresponde ao produto adiciona 1 ponto
+2. **Correspondência de Funcionalidades**: Cada funcionalidade desejada que o produto oferece adiciona 1 ponto
+3. **Pontuação Total**: Soma das correspondências de preferências e funcionalidades
+
+### Lógica de Seleção
+
+#### SingleProduct
+- Retorna o produto com **maior pontuação**
+- Em caso de empate, retorna o **último produto** com pontuação máxima
+- Garante que apenas produtos com pontuação > 0 sejam considerados
+
+#### MultipleProducts
+- Retorna **todos os produtos** ordenados por pontuação (decrescente)
+- Inclui apenas produtos com pontuação > 0
+- Permite ao usuário comparar múltiplas opções
+
+## 📋 Pré-requisitos
+
+- **Node.js**: Versão 18.3 ou superior
+- **Yarn**: Versão 1.22.22 ou superior
+
+### Instalação do Node.js
 
 #### Usando `n` (Node Version Manager):
-
-1. Instale `n` globalmente (caso ainda não tenha): npm install -g n
-
-2. Instale e use a versão 18.3 do Node.js: n 18.3
+```bash
+npm install -g n
+n 18.3
+```
 
 #### Usando `nvm` (Node Version Manager):
+```bash
+nvm install 18.3
+nvm use 18.3
+```
 
-1. Instale `nvm` (caso ainda não tenha) seguindo as instruções em: https://github.com/nvm-sh/nvm
+## 🚀 Como Executar o Projeto
 
-2. Instale e use a versão 18.3 do Node.js: nvm install 18.3 & nvm use 18.3
+### 1. Clone o Repositório
+```bash
+git clone <URL_DO_REPOSITORIO>
+cd monorepo
+```
 
-Após instalar a versão correta do Node.js, você pode prosseguir com a instalação das dependências do projeto e iniciar o desenvolvimento.
+### 2. Instalação das Dependências
 
-## Foco do Desenvolvimento
+#### Opção 1: Script Automatizado (Recomendado)
+```bash
+# No Windows (PowerShell)
+./install.sh
 
-Para completar este teste, você deve concentrar-se principalmente em três arquivos específicos:
+# No Linux/Mac
+chmod +x install.sh
+./install.sh
+```
 
-1. `App.js`: Neste componente, você encontrará o comentário "Dadas atualizações no formulário, necessário atualizar a lista de recomendações". Implemente a lógica necessária para atualizar a lista de recomendações com base nas entradas do usuário.
+#### Opção 2: Instalação Manual
+```bash
+# Instalar dependências raiz
+yarn install
 
-2. `Form.js`: Este componente contém o comentário "Defina aqui a lógica para atualizar as recomendações e passar para a lista de recomendações". Desenvolva a lógica para processar as entradas do usuário e gerar as recomendações apropriadas.
+# Instalar dependências do backend
+cd backend
+yarn install
 
-3. `recommendation.service.js`: Neste arquivo de serviço, você verá o comentário "Crie aqui a lógica para retornar os produtos recomendados." Implemente a lógica de negócios para determinar quais produtos devem ser recomendados com base nos critérios fornecidos.
+# Instalar dependências do frontend
+cd ../frontend
+yarn install
 
-## Observações Adicionais
+# Voltar para o diretório raiz
+cd ..
+```
 
-- Sinta-se à vontade para implementar melhorias na cobertura de testes e no layout da aplicação, caso tenha tempo adicional.
-- O código existente serve como base para sua implementação. Concentre-se em desenvolver a funcionalidade de recomendação de produtos conforme especificado nos requisitos do projeto e nos arquivos mencionados acima.
+### 3. Executar o Projeto
 
-## Requisitos
+#### Desenvolvimento Completo (Frontend + Backend)
+```bash
+yarn dev
+```
 
-- Implementar a lógica de recomendação de produtos com base nas preferências do usuário.
-- Utilizar React.js para o desenvolvimento do front-end.
-- Consumir a API fornecida pelo json-server para obter os dados dos produtos.
-- Seguir as boas práticas de desenvolvimento e organização de código.
-- Implementar testes unitários para as funcionalidades desenvolvidas.
+#### Executar Apenas o Frontend
+```bash
+yarn start:frontend
+```
 
-## Como Executar
+#### Executar Apenas o Backend
+```bash
+yarn start:backend
+```
 
-1. Clone o repositório: `git clone <URL_DO_REPOSITORIO>`
-2. Instale as dependências: `yarn install`
-3. Para instalar o projeto, execute o script `./install.sh` 
-4. Inicie a aplicação: `yarn start`
+#### Executar Todos os Serviços
+```bash
+yarn start
+```
 
-### Scripts Disponíveis
+### 4. Acessar a Aplicação
 
-- `start`: Inicia a aplicação React em modo de desenvolvimento.
-- `start:frontend`: Inicia apenas a parte frontend da aplicação em modo de desenvolvimento.
-- `start:backend`: Inicia apenas a parte backend da aplicação em modo de desenvolvimento.
-- `dev`: Inicia simultaneamente a parte frontend e backend da aplicação em modo de desenvolvimento.
+- **Frontend**: http://localhost:3000
+- **Backend API**: http://localhost:3001
+- **API Products**: http://localhost:3001/products
 
-## Critérios de Aceite
+## 🧪 Executando Testes
 
-1. O serviço de recomendação de produtos deve ser capaz de receber as preferências e funcionalidades desejadas do usuário através de um formulário.
-2. O serviço deve retornar recomendações de produtos com base nas preferências e funcionalidades selecionadas pelo usuário.
-3. Se o tipo de recomendação selecionado for "SingleProduct", o serviço deve retornar apenas um produto que corresponda melhor às preferências e funcionalidades do usuário.
-4. Se o tipo de recomendação selecionado for "MultipleProducts", o serviço deve retornar uma lista de produtos que correspondam às preferências e funcionalidades do usuário.
-5. Em caso de empate na seleção de produtos com base nas preferências e funcionalidades do usuário, o serviço deve retornar o último produto que atende aos critérios de seleção.
-6. O serviço deve ser capaz de lidar com diferentes tipos de preferências e funcionalidades selecionadas pelo usuário.
-7. O serviço deve ser modular e facilmente extensível para futuras atualizações e adições de funcionalidades.
+```bash
+# Executar testes do frontend
+cd frontend
+yarn test
 
-Certifique-se de que todos os critérios de aceite são atendidos durante o desenvolvimento do projeto.
+# Executar testes com coverage
+yarn test --coverage
+```
 
-## Autor
+## 🎨 Interface do Usuário
 
-Desenvolvido por [Seu Nome]
+A aplicação oferece uma interface intuitiva com:
 
-## Licença
+- **Formulário de Preferências**: Seleção de funcionalidades e preferências desejadas
+- **Tipo de Recomendação**: Escolha entre produto único ou múltiplas opções
+- **Lista de Recomendações**: Exibição ordenada por relevância
+- **Modal de Detalhes**: Informações completas sobre cada produto
+- **Design Responsivo**: Interface adaptável para diferentes dispositivos
 
-Este projeto está licenciado sob a [Licença MIT](LICENSE).
+## 🔍 Funcionalidades Principais
+
+1. **Sistema de Pontuação Inteligente**: Algoritmo que avalia a compatibilidade entre usuário e produto
+2. **Recomendações Personalizadas**: Baseadas em preferências e funcionalidades específicas
+3. **Múltiplos Tipos de Resultado**: Produto único ou lista completa de opções
+4. **Interface Intuitiva**: Formulário simples e resultados claros
+5. **Testes Automatizados**: Cobertura de testes para funcionalidades críticas
+
+## 🚧 Desenvolvimento
+
+### Adicionando Novos Produtos
+
+Para adicionar novos produtos, edite o arquivo `backend/db.json`:
+
+```json
+{
+  "id": 5,
+  "name": "Novo Produto",
+  "category": "Categoria",
+  "preferences": ["Preferência 1", "Preferência 2"],
+  "features": ["Funcionalidade 1", "Funcionalidade 2"]
+}
+```
+
+### Modificando o Algoritmo
+
+O algoritmo de recomendação está em `frontend/src/services/recommendation.service.js`. Você pode:
+
+- Ajustar pesos para diferentes tipos de correspondência
+- Adicionar novos critérios de avaliação
+- Implementar filtros adicionais
