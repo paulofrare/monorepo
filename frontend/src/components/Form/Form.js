@@ -1,8 +1,9 @@
 // Form.js
 
-import React from 'react';
+import React, { useState } from 'react';
 import { Preferences, Features, RecommendationType } from './Fields';
 import { SubmitButton } from './SubmitButton';
+import MessageModal from '../MessageModal';
 import useProducts from '../../hooks/useProducts';
 import useForm from '../../hooks/useForm';
 import useRecommendations from '../../hooks/useRecommendations';
@@ -16,12 +17,13 @@ function Form({ onRecommendationsUpdate }) {
   });
 
   const { getRecommendations, recommendations } = useRecommendations(products);
+  const [showErrorModal, setShowErrorModal] = useState(false);
 
   const handleSubmit = (e) => {
     e.preventDefault();
     
     if (!formData.selectedRecommendationType) {
-      alert('Por favor, selecione um tipo de recomendação');
+      setShowErrorModal(true);
       return;
     }
 
@@ -30,6 +32,10 @@ function Form({ onRecommendationsUpdate }) {
     if (onRecommendationsUpdate) {
       onRecommendationsUpdate(dataRecommendations);
     }
+  };
+
+  const closeErrorModal = () => {
+    setShowErrorModal(false);
   };
 
   return (
@@ -67,6 +73,15 @@ function Form({ onRecommendationsUpdate }) {
           </div>
         </div>
       </form>
+
+      <MessageModal
+        isOpen={showErrorModal}
+        onClose={closeErrorModal}
+        type="error"
+        title="Campo obrigatório"
+        message="Por favor, selecione um tipo de recomendação antes de continuar."
+        icon="⚠️"
+      />
     </div>
   );
 }
