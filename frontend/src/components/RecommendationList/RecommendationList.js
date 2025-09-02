@@ -1,19 +1,24 @@
 import React from 'react';
 
 function RecommendationList({ recommendations }) {
+  // Trata casos onde recommendations pode ser null, undefined ou não ser um array
+  const hasRecommendations = recommendations && Array.isArray(recommendations) && recommendations.length > 0;
+
   return (
     <div>
       <h2 className="text-lg font-bold mb-4">Lista de Recomendações:</h2>
 
-      {recommendations.length === 0 && <p>Nenhuma recomendação encontrada.</p>}
+      {!hasRecommendations && <p>Nenhuma recomendação encontrada.</p>}
 
-      <ul>
-        {recommendations.map((recommendation, index) => (
-          <li key={index} className="mb-2">
-            {recommendation.name}
-          </li>
-        ))}
-      </ul>
+      {hasRecommendations && (
+        <ul>
+          {recommendations.map((recommendation, index) => (
+            <li key={index} className="mb-2">
+              {recommendation.name}
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }
