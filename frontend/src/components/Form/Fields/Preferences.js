@@ -1,43 +1,37 @@
 // Preferences.js
 
-import React, { useState } from 'react';
-import Checkbox from '../../shared/Checkbox';
+import React from 'react';
+import Badge from '../../shared/Badge';
 
-function Preferences({
-  preferences,
-  selectedPreferences = [],
-  onPreferenceChange,
-}) {
-  const [currentPreferences, setCurrentPreferences] = useState(selectedPreferences)
-
-  const handlePreferenceChange = (preference) => {
-    const updatedPreferences = currentPreferences.includes(preference)
-      ? currentPreferences.filter((pref) => pref !== preference)
-      : [...currentPreferences, preference];
-
-    setCurrentPreferences(updatedPreferences);
-    onPreferenceChange(updatedPreferences);
+const Preferences = ({ preferences, onPreferenceChange, selectedPreferences = [] }) => {
+  const handlePreferenceToggle = (preference) => {
+    const newSelected = selectedPreferences.includes(preference)
+      ? selectedPreferences.filter(p => p !== preference)
+      : [...selectedPreferences, preference];
+    
+    onPreferenceChange(newSelected);
   };
 
   return (
-    <div className="mb-4">
-      <h2 className="text-lg font-bold mb-2">Preferências:</h2>
-      <ul>
-        {preferences.map((preference, index) => (
-          <li key={index} className="mb-2">
-            <Checkbox
-              value={preference}
-              checked={currentPreferences.includes(preference)}
-              onChange={() => handlePreferenceChange(preference)}
-              className="text-blue-500"
-            >
-              {preference}
-            </Checkbox>
-          </li>
+    <div className="space-y-4 mb-[80px]">
+      <h2 className="text-3xl font-semibold text-gray-900 text-center">Preferências</h2>
+      <p className="text-gray-600 text-center">Selecione as preferências que melhor descrevem suas necessidades:</p>
+
+      <span className="block w-full h-[1px] bg-gray-200"></span>
+      
+      <div className="flex flex-wrap gap-4 justify-center">
+        {preferences.map((preference) => (
+          <Badge
+            key={preference}
+            isSelected={selectedPreferences.includes(preference)}
+            onClick={() => handlePreferenceToggle(preference)}
+          >
+            {preference}
+          </Badge>
         ))}
-      </ul>
+      </div>
     </div>
   );
-}
+};
 
 export default Preferences;

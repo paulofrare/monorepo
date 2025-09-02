@@ -1,54 +1,43 @@
 import React, { useState } from 'react';
 import Form from './components/Form/Form';
-import RecommendationList from './components/RecommendationList/RecommendationList';
+import RecommendationModal from './components/RecommendationModal/RecommendationModal';
 
 function App() {
   const [recommendations, setRecommendations] = useState([]);
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   const handleRecommendationsUpdate = (newRecommendations) => {
     setRecommendations(newRecommendations);
+    setIsModalOpen(true);
+  };
+
+  const closeModal = () => {
+    setIsModalOpen(false);
   };
 
   return (
-    <div className="min-h-screen bg-background">
-      <div className="container mx-auto px-4 py-8">
+    <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
+      <div className="w-full max-w-[1200px]">
         <div className="text-center mb-12">
-          <h1 className="text-4xl font-bold tracking-tight text-foreground mb-4">
+          <h1 className="text-4xl font-bold text-gray-900 mb-4">
             Recomendador de Produtos RD Station
           </h1>
-          <p className="text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-            Bem-vindo ao Recomendador de Produtos RD Station. Aqui você pode encontrar uma variedade de produtos da RD Station, 
-            cada um projetado para atender às necessidades específicas do seu negócio. De CRM a Marketing, de Conversas a 
-            Inteligência Artificial, temos uma solução para ajudar você a alcançar seus objetivos.
+          <p className="text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">
+            Selecione suas preferências e funcionalidades desejadas para receber recomendações personalizadas de produtos que melhor atendam às suas necessidades.
           </p>
         </div>
         
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-7xl mx-auto">
-          <div className="space-y-6">
-            <div className="text-center lg:text-left">
-              <h2 className="text-2xl font-semibold text-foreground mb-2">
-                Selecione suas Preferências
-              </h2>
-              <p className="text-muted-foreground">
-                Use o formulário abaixo para selecionar suas preferências e funcionalidades desejadas e receba recomendações personalizadas.
-              </p>
-            </div>
-            <Form onRecommendationsUpdate={handleRecommendationsUpdate} />
-          </div>
-          
-          <div className="space-y-6">
-            <div className="text-center lg:text-left">
-              <h2 className="text-2xl font-semibold text-foreground mb-2">
-                Suas Recomendações
-              </h2>
-              <p className="text-muted-foreground">
-                Aqui estão os produtos que melhor atendem às suas necessidades.
-              </p>
-            </div>
-            <RecommendationList recommendations={recommendations} />
-          </div>
+        <div className="w-full">
+          <Form onRecommendationsUpdate={handleRecommendationsUpdate} />
         </div>
       </div>
+
+      {isModalOpen && (
+        <RecommendationModal 
+          recommendations={recommendations} 
+          onClose={closeModal} 
+        />
+      )}
     </div>
   );
 }

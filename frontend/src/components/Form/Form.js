@@ -33,29 +33,41 @@ function Form({ onRecommendationsUpdate }) {
   };
 
   return (
-    <form
-      className="max-w-md mx-auto p-4 bg-white rounded-lg shadow-md"
-      onSubmit={handleSubmit}
-    >
-      <Preferences
-        preferences={preferences}
-        onPreferenceChange={(selected) =>
-          handleChange('selectedPreferences', selected)
-        }
-      />
-      <Features
-        features={features}
-        onFeatureChange={(selected) =>
-          handleChange('selectedFeatures', selected)
-        }
-      />
-      <RecommendationType
-        onRecommendationTypeChange={(selected) =>
-          handleChange('selectedRecommendationType', selected)
-        }
-      />
-      <SubmitButton text="Obter recomendação" />
-    </form>
+    <div className="w-full">
+      <form
+        className="w-full bg-white rounded-xl border border-gray-200 p-8"
+        onSubmit={handleSubmit}
+      >
+        <div className="space-y-8">
+          <Preferences
+            preferences={preferences}
+            onPreferenceChange={(selected) =>
+              handleChange('selectedPreferences', selected)
+            }
+            selectedPreferences={formData.selectedPreferences}
+          />
+          
+          <Features
+            features={features}
+            onFeatureChange={(selected) =>
+              handleChange('selectedFeatures', selected)
+            }
+            selectedFeatures={formData.selectedFeatures}
+          />
+          
+          <RecommendationType
+            onRecommendationTypeChange={(selected) =>
+              handleChange('selectedRecommendationType', selected)
+            }
+            selectedType={formData.selectedRecommendationType}
+          />
+          
+          <div className="pt-4">
+            <SubmitButton text="Obter Recomendações" />
+          </div>
+        </div>
+      </form>
+    </div>
   );
 }
 
