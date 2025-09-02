@@ -11,7 +11,7 @@ const Features = ({ features, onFeatureChange, selectedFeatures = [] }) => {
   };
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-4 !mb-[80px]">
       <h2 className="text-3xl font-semibold text-gray-900 text-center">Funcionalidades</h2>
       <p className="text-gray-600 text-center">Selecione as funcionalidades que você precisa:</p>
 
